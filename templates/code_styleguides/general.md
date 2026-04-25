@@ -1,23 +1,23 @@
-# General Code Style Principles
+# Общие принципы стиля кода
 
-This document outlines general coding principles that apply across all languages and frameworks used in this project.
+Этот документ описывает общие принципы написания кода, применимые ко всем языкам и фреймворкам, используемым в проекте.
 
-## Readability
-- Code should be easy to read and understand by humans.
-- Avoid overly clever or obscure constructs.
+## Читаемость
+- Код должен быть легко читаем и понятен людям.
+- Избегайте чрезмерно «умных» или малопонятных конструкций.
 
-## Consistency
-- Follow existing patterns in the codebase.
-- Maintain consistent formatting, naming, and structure.
+## Согласованность
+- Следуйте существующим паттернам в кодовой базе.
+- Соблюдайте единообразие в форматировании, именовании и структуре.
 
-## Simplicity
-- Prefer simple solutions over complex ones.
-- Break down complex problems into smaller, manageable parts.
+## Простота
+- Предпочитайте простые решения сложным.
+- Разбивайте сложные задачи на меньшие, посильные части.
 
-## Maintainability
-- Write code that is easy to modify and extend.
-- Minimize dependencies and coupling.
+## Поддерживаемость
+- Пишите код, который легко изменять и расширять.
+- Минимизируйте зависимости и связанность.
 
-## Documentation
-- Document *why* something is done, not just *what*.
-- Keep documentation up-to-date with code changes.
+## Документация
+- Документируйте *почему* что-то делается, а не только *что*.
+- Поддерживайте документацию в актуальном состоянии вместе с кодом.

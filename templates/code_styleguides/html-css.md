@@ -1,49 +1,49 @@
-# Google HTML/CSS Style Guide Summary
+# Краткое руководство по HTML/CSS (Google HTML/CSS Style Guide)
 
-This document summarizes key rules and best practices from the Google HTML/CSS Style Guide.
+Этот документ обобщает ключевые правила и практики из Google HTML/CSS Style Guide.
 
-## 1. General Rules
-- **Protocol:** Use HTTPS for all embedded resources.
-- **Indentation:** Indent by 2 spaces. Do not use tabs.
-- **Capitalization:** Use only lowercase for all code (element names, attributes, selectors, properties).
-- **Trailing Whitespace:** Remove all trailing whitespace.
-- **Encoding:** Use UTF-8 (without a BOM). Specify `<meta charset="utf-8">` in HTML.
+## 1. Общие правила
+- **Протокол:** для всех встраиваемых ресурсов используйте HTTPS.
+- **Отступы:** 2 пробела. Табуляция не используется.
+- **Регистр:** во всём коде только нижний регистр (имена элементов, атрибуты, селекторы, свойства).
+- **Хвостовые пробелы:** удаляйте все хвостовые пробелы.
+- **Кодировка:** UTF-8 (без BOM). В HTML указывайте `<meta charset="utf-8">`.
 
-## 2. HTML Style Rules
-- **Document Type:** Use `<!doctype html>`.
-- **HTML Validity:** Use valid HTML.
-- **Semantics:** Use HTML elements according to their intended purpose (e.g., use `<p>` for paragraphs, not for spacing).
-- **Multimedia Fallback:** Provide `alt` text for images and transcripts/captions for audio/video.
-- **Separation of Concerns:** Strictly separate structure (HTML), presentation (CSS), and behavior (JavaScript). Link to CSS and JS from external files.
-- **`type` Attributes:** Omit `type` attributes for stylesheets (`<link>`) and scripts (`<script>`).
+## 2. Правила стиля HTML
+- **Тип документа:** используйте `<!doctype html>`.
+- **Валидность HTML:** используйте валидный HTML.
+- **Семантика:** используйте элементы по назначению (например, `<p>` для абзацев, а не для отступов).
+- **Альтернативы для мультимедиа:** добавляйте `alt`-текст для изображений, транскрипты/субтитры для аудио и видео.
+- **Разделение ответственностей:** строго разделяйте структуру (HTML), оформление (CSS) и поведение (JavaScript). CSS и JS подключайте из внешних файлов.
+- **Атрибуты `type`:** опускайте `type` для стилей (`<link>`) и скриптов (`<script>`).
 
-## 3. HTML Formatting Rules
-- **General:** Use a new line for every block, list, or table element, and indent its children.
-- **Quotation Marks:** Use double quotation marks (`""`) for attribute values.
+## 3. Правила форматирования HTML
+- **Общее:** каждый блочный, списочный или табличный элемент — на новой строке, с отступом для дочерних элементов.
+- **Кавычки:** для значений атрибутов используйте двойные кавычки (`""`).
 
-## 4. CSS Style Rules
-- **CSS Validity:** Use valid CSS.
-- **Class Naming:** Use meaningful, generic names. Separate words with a hyphen (`-`).
-  - **Good:** `.video-player`, `.site-navigation`
-  - **Bad:** `.vid`, `.red-text`
-- **ID Selectors:** Avoid using ID selectors for styling. Prefer class selectors.
-- **Shorthand Properties:** Use shorthand properties where possible (e.g., `padding`, `font`).
-- **`0` and Units:** Omit units for `0` values (e.g., `margin: 0;`).
-- **Leading `0`s:** Always include leading `0`s for decimal values (e.g., `font-size: 0.8em;`).
-- **Hexadecimal Notation:** Use 3-character hex notation where possible (e.g., `#fff`).
-- **`!important`:** Avoid using `!important`.
+## 4. Правила стиля CSS
+- **Валидность CSS:** используйте валидный CSS.
+- **Именование классов:** осмысленные, обобщённые имена. Слова разделяйте дефисом (`-`).
+  - **Хорошо:** `.video-player`, `.site-navigation`
+  - **Плохо:** `.vid`, `.red-text`
+- **Селекторы по ID:** избегайте использования ID-селекторов для оформления. Предпочитайте селекторы по классу.
+- **Сокращённые свойства:** используйте сокращённые свойства, где это возможно (например, `padding`, `font`).
+- **`0` и единицы измерения:** для `0` единицы опускайте (например, `margin: 0;`).
+- **Ведущие `0`:** для дробных значений всегда указывайте ведущий ноль (например, `font-size: 0.8em;`).
+- **Шестнадцатеричная запись цветов:** где возможно, используйте 3-символьную форму (например, `#fff`).
+- **`!important`:** избегайте использования `!important`.
 
-## 5. CSS Formatting Rules
-- **Declaration Order:** Alphabetize declarations within a rule.
-- **Indentation:** Indent all block content.
-- **Semicolons:** Use a semicolon after every declaration.
-- **Spacing:**
-  - Use a space after a property name's colon (`font-weight: bold;`).
-  - Use a space between the last selector and the opening brace (`.foo {`).
-  - Start a new line for each selector and declaration.
-- **Rule Separation:** Separate rules with a new line.
-- **Quotation Marks:** Use single quotes (`''`) for attribute selectors and property values (e.g., `[type='text']`).
+## 5. Правила форматирования CSS
+- **Порядок объявлений:** в пределах правила сортируйте объявления по алфавиту.
+- **Отступы:** содержимое блока — с отступом.
+- **Точка с запятой:** ставьте после каждого объявления.
+- **Пробелы:**
+  - Пробел после двоеточия в имени свойства (`font-weight: bold;`).
+  - Пробел между последним селектором и открывающей скобкой (`.foo {`).
+  - Каждый селектор и каждое объявление — на новой строке.
+- **Разделение правил:** разделяйте правила пустой строкой.
+- **Кавычки:** в селекторах атрибутов и значениях свойств используйте одинарные кавычки (`''`) (например, `[type='text']`).
 
-**BE CONSISTENT.** When editing code, match the existing style.
+**БУДЬТЕ ПОСЛЕДОВАТЕЛЬНЫ.** Редактируя код, придерживайтесь существующего стиля.
 
-*Source: [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html)*
+*Источник: [Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html)*

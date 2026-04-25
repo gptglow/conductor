@@ -1,20 +1,20 @@
-# Google C# Style Guide Summary
+# Краткое руководство по C# (Google C# Style Guide)
 
-This document summarizes key rules and best practices from the Google C# Style Guide.
+Этот документ обобщает ключевые правила и практики из Google C# Style Guide.
 
-## 1. Naming Conventions
-- **PascalCase:** For class names, method names, constants, properties, namespaces, and public fields.
-  - Example: `MyClass`, `GetValue()`, `MaxValue`
-- **_camelCase:** For private, internal, and protected fields (with leading underscore).
-  - Example: `_myField`, `_internalState`
-- **camelCase:** For local variables and parameters.
-  - Example: `localVariable`, `methodParameter`
-- **Interfaces:** Prefix with `I` (e.g., `IMyInterface`).
-- **Type Parameters:** Use descriptive names prefixed with `T` (e.g., `TValue`, `TKey`), or just `T` for simple cases.
+## 1. Соглашения об именовании
+- **PascalCase:** для имён классов, методов, констант, свойств, пространств имён и публичных полей.
+  - Пример: `MyClass`, `GetValue()`, `MaxValue`
+- **_camelCase:** для приватных, internal и protected полей (с ведущим подчёркиванием).
+  - Пример: `_myField`, `_internalState`
+- **camelCase:** для локальных переменных и параметров.
+  - Пример: `localVariable`, `methodParameter`
+- **Интерфейсы:** с префиксом `I` (например, `IMyInterface`).
+- **Параметры типов:** описательные имена с префиксом `T` (например, `TValue`, `TKey`) или просто `T` для простых случаев.
 
-## 2. Formatting Rules
-- **Indentation:** Use 2 spaces (never tabs).
-- **Braces:** K&R style—no line break before the opening brace; keep `} else` on one line; braces required even when optional.
+## 2. Правила форматирования
+- **Отступы:** 2 пробела (никогда не табуляция).
+- **Скобки:** стиль K&R — без переноса перед открывающей скобкой; `} else` на одной строке; скобки обязательны, даже если опциональны.
   ```csharp
   if (condition) {
     DoSomething();
@@ -22,94 +22,94 @@ This document summarizes key rules and best practices from the Google C# Style G
     DoSomethingElse();
   }
   ```
-- **Line Length:** Column limit 100.
-- **One Statement Per Line:** Each statement on its own line.
+- **Длина строки:** лимит 100 столбцов.
+- **Один оператор на строку:** каждое выражение — на отдельной строке.
 
-## 3. Declaration Order
-Class member ordering:
-- Group members in this order:
-  1. Nested classes, enums, delegates, and events
-  2. Static, const, and readonly fields
-  3. Fields and properties
-  4. Constructors and finalizers
-  5. Methods
-- Within each group, order by accessibility:
+## 3. Порядок объявлений
+Порядок членов класса:
+- Группируйте члены в таком порядке:
+  1. Вложенные классы, enum'ы, делегаты и события
+  2. Поля static, const и readonly
+  3. Поля и свойства
+  4. Конструкторы и финализаторы
+  5. Методы
+- Внутри каждой группы — по уровню доступа:
   1. Public
   2. Internal
   3. Protected internal
   4. Protected
   5. Private
-- Where possible, group interface implementations together.
+- По возможности группируйте реализации интерфейсов вместе.
 
-## 4. Language Features
-- **var:** Use of `var` is encouraged if it aids readability by avoiding type names that are noisy, obvious, or unimportant. Prefer explicit types when it improves clarity.
+## 4. Возможности языка
+- **var:** использование `var` приветствуется, если повышает читаемость, исключая шумные, очевидные или несущественные имена типов. Для ясности предпочитайте явные типы.
   ```csharp
-  var apple = new Apple();  // Good - type is obvious
-  bool success = true;  // Preferred over var for basic types
+  var apple = new Apple();  // хорошо — тип очевиден
+  bool success = true;  // для базовых типов предпочтительнее var
   ```
-- **Expression-bodied Members:** Use sparingly for simple properties and lambdas; don't use on method definitions.
+- **Члены с выражением-телом (expression-bodied):** используйте умеренно для простых свойств и лямбд; не используйте для определений методов.
   ```csharp
   public int Age => _age;
-  // Methods: prefer block bodies.
+  // Методы: предпочитайте блочное тело.
   ```
-- **String Interpolation:** In general, use whatever is easiest to read, particularly for logging and assert messages.
-  - Be aware that chained `operator+` concatenations can be slower and cause memory churn.
-  - If performance is a concern, `StringBuilder` can be faster for multiple concatenations.
+- **Интерполяция строк:** в общем случае используйте то, что проще читается, особенно для логирования и сообщений assert.
+  - Помните: цепочки `operator+` могут быть медленнее и приводить к нагрузке на GC.
+  - Если важна производительность, для множественной конкатенации `StringBuilder` может быть быстрее.
   ```csharp
   var message = $"Hello, {name}!";
   ```
-- **Collection Initializers:** Use collection and object initializers when appropriate.
+- **Инициализаторы коллекций:** используйте инициализаторы коллекций и объектов, где уместно.
   ```csharp
   var list = new List<int> { 1, 2, 3 };
   ```
-- **Null-conditional Operators:** Use `?.` and `??` to simplify null checks.
+- **Null-условные операторы:** используйте `?.` и `??` для упрощения проверок на null.
   ```csharp
   var length = text?.Length ?? 0;
   ```
-- **Pattern Matching:** Use pattern matching for type checks and casts.
+- **Сопоставление с образцом (pattern matching):** используйте для проверок типов и приведений.
   ```csharp
-  if (obj is string str) { /* use str */ }
+  if (obj is string str) { /* используйте str */ }
   ```
 
-## 5. Best Practices
-- **Structs vs Classes**:
-  - Almost always use a class.
-  - Consider structs only for small, value-like types that are short-lived or frequently embedded.
-  - Performance considerations may justify deviations from this guidance.
-- **Access Modifiers:** Always explicitly declare access modifiers (don't rely on defaults).
-- **Ordering Modifiers:** Use standard order: `public protected internal private new abstract virtual override sealed static readonly extern unsafe volatile async`.
-- **Namespace Imports:** Place `using` directives at the top of the file (outside namespaces); `System` first, then alphabetical.
-- **Constants:** Always make variables `const` when possible; if not, use `readonly`. Prefer named constants over magic numbers.
-- **IEnumerable vs IList vs IReadOnlyList:** When method inputs are intended to be immutable, prefer the most restrictive collection type possible (e.g., IEnumerable, IReadOnlyList); for return values, prefer IList when transferring ownership of a mutable collection, and otherwise prefer the most restrictive option.
-- **Array vs List:** Prefer `List<>` for public variables, properties, and return types. Use arrays when size is fixed and known at construction time, or for multidimensional arrays.
-- **Extension Methods:** Only use when the source is unavailable or changing it is infeasible. Only for core, general features. Be aware they obfuscate code.
-- **LINQ:** Use LINQ for readability, but be mindful of performance in hot paths.
+## 5. Хорошие практики
+- **Структуры vs классы**:
+  - Почти всегда используйте класс.
+  - Структуры — только для маленьких value-подобных типов с коротким временем жизни или часто встраиваемых.
+  - Соображения производительности могут оправдать отклонения.
+- **Модификаторы доступа:** всегда указывайте явно (не полагайтесь на значения по умолчанию).
+- **Порядок модификаторов:** стандартный порядок — `public protected internal private new abstract virtual override sealed static readonly extern unsafe volatile async`.
+- **Импорты пространств имён:** директивы `using` — в начале файла (вне пространств имён); сначала `System`, затем по алфавиту.
+- **Константы:** делайте переменные `const`, когда возможно; иначе — `readonly`. Предпочитайте именованные константы магическим числам.
+- **IEnumerable vs IList vs IReadOnlyList:** для входов, которые не должны изменяться, выбирайте максимально ограничивающий тип коллекции (например, IEnumerable, IReadOnlyList); для возвращаемых значений выбирайте IList, если передаёте владение изменяемой коллекцией, иначе предпочитайте более ограничивающий вариант.
+- **Массив vs List:** для публичных переменных, свойств и возвращаемых значений предпочитайте `List<>`. Массивы — когда размер фиксирован и известен при создании, а также для многомерных массивов.
+- **Методы расширения:** только когда исходник недоступен или менять его непрактично. Только для базовой, общей функциональности. Помните, что они затемняют код.
+- **LINQ:** используйте для читаемости, но помните о производительности в горячих участках.
 
-## 6. File Organization
-- **One Class Per File:** Typically one class, interface, enum, or struct per file.
-- **File Name:** Prefer the file name to match the name of the primary type it contains.
-- **Folders and File Locations:**
-  - Be consistent within the project.
-  - Prefer a flat folder structure where possible.
-  - Don’t force file/folder layout to match namespaces.
-- **Namespaces:**
-  - In general, namespaces should be no more than 2 levels deep.
-  - For shared library/module code, use namespaces.
-  - For leaf application code, namespaces are not necessary.
-  - New top-level namespace names must be globally unique and recognizable.
+## 6. Организация файлов
+- **Один класс на файл:** обычно один класс, интерфейс, enum или структура на файл.
+- **Имя файла:** предпочитайте, чтобы имя файла совпадало с именем основного содержащегося в нём типа.
+- **Папки и расположение файлов:**
+  - Будьте последовательны в проекте.
+  - По возможности предпочитайте плоскую структуру папок.
+  - Не подгоняйте структуру файлов/папок под пространства имён.
+- **Пространства имён:**
+  - В общем случае глубже двух уровней не нужно.
+  - Для кода общих библиотек/модулей — используйте пространства имён.
+  - Для конечного кода приложения пространства имён не обязательны.
+  - Имя нового верхнеуровневого пространства имён должно быть глобально уникальным и узнаваемым.
 
-## 7. Parameters and Returns
-- **out Parameters:** Permitted for output-only values; place `out` parameters after all other parameters. Prefer tuples or return types when they improve clarity.
-- **Argument Clarity:** When argument meaning is nonobvious, use named constants, replace `bool` with `enum`, use named arguments, or create a configuration class/struct.
+## 7. Параметры и возвращаемые значения
+- **out-параметры:** разрешены для значений только для вывода; размещайте `out`-параметры после остальных. Для ясности предпочитайте кортежи или возвращаемые типы.
+- **Понятность аргументов:** если смысл аргумента неочевиден — используйте именованные константы, замените `bool` на `enum`, используйте именованные аргументы или создайте класс/структуру конфигурации.
   ```csharp
-  // Bad
+  // Плохо
   DecimalNumber product = CalculateProduct(values, 7, false, null);
   
-  // Good
+  // Хорошо
   var options = new ProductOptions { PrecisionDecimals = 7, UseCache = CacheUsage.DontUseCache };
   DecimalNumber product = CalculateProduct(values, options, completionDelegate: null);
   ```
 
-**BE CONSISTENT.** When editing code, follow the existing style in the codebase.
+**БУДЬТЕ ПОСЛЕДОВАТЕЛЬНЫ.** Редактируя код, придерживайтесь существующего стиля кодовой базы.
 
-*Source: [Google C# Style Guide](https://google.github.io/styleguide/csharp-style.html)*
+*Источник: [Google C# Style Guide](https://google.github.io/styleguide/csharp-style.html)*
