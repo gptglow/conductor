@@ -1,236 +1,236 @@
-# Dart Code Style Guide
+# Руководство по стилю кода Dart
 
-This guide summarizes key recommendations from the official Effective Dart documentation, covering style, documentation, language usage, and API design principles. Adhering to these guidelines promotes consistent, readable, and maintainable Dart code.
+Это руководство обобщает ключевые рекомендации из официальной документации Effective Dart, охватывающие стиль, документацию, использование языка и принципы дизайна API. Следование им способствует единообразному, читаемому и поддерживаемому коду на Dart.
 
-## 1. Style
+## 1. Стиль
 
-### 1.1. Identifiers
+### 1.1. Идентификаторы
 
-- **DO** name types, extensions, and enum types using `UpperCamelCase`.
-- **DO** name packages, directories, and source files using `lowercase_with_underscores`.
-- **DO** name import prefixes using `lowercase_with_underscores`.
-- **DO** name other identifiers (class members, top-level definitions, variables, parameters) using `lowerCamelCase`.
-- **PREFER** using `lowerCamelCase` for constant names.
-- **DO** capitalize acronyms and abbreviations longer than two letters like words (e.g., `Http`, `Nasa`, `Uri`). Two-letter acronyms (e.g., `ID`, `TV`, `UI`) should remain capitalized.
-- **PREFER** using wildcards (`_`) for unused callback parameters in anonymous and local functions.
-- **DON'T** use a leading underscore for identifiers that aren't private.
-- **DON'T** use prefix letters (e.g., `kDefaultTimeout`).
-- **DON'T** explicitly name libraries using the `library` directive.
+- **СЛЕДУЕТ** именовать типы, расширения и enum'ы в стиле `UpperCamelCase`.
+- **СЛЕДУЕТ** именовать пакеты, каталоги и исходные файлы в стиле `lowercase_with_underscores`.
+- **СЛЕДУЕТ** именовать префиксы импорта в стиле `lowercase_with_underscores`.
+- **СЛЕДУЕТ** именовать прочие идентификаторы (члены классов, определения верхнего уровня, переменные, параметры) в стиле `lowerCamelCase`.
+- **РЕКОМЕНДУЕТСЯ** использовать `lowerCamelCase` для имён констант.
+- **СЛЕДУЕТ** записывать аббревиатуры и сокращения длиной более двух букв как слова (например, `Http`, `Nasa`, `Uri`). Двухбуквенные аббревиатуры (`ID`, `TV`, `UI`) остаются в верхнем регистре.
+- **РЕКОМЕНДУЕТСЯ** использовать символ-заглушку (`_`) для неиспользуемых параметров коллбеков в анонимных и локальных функциях.
+- **НЕ СЛЕДУЕТ** использовать ведущее подчёркивание для непубличных имён, не являющихся приватными.
+- **НЕ СЛЕДУЕТ** использовать буквенные префиксы (например, `kDefaultTimeout`).
+- **НЕ СЛЕДУЕТ** явно именовать библиотеки директивой `library`.
 
-### 1.2. Ordering
+### 1.2. Порядок
 
-- **DO** place `dart:` imports before other imports.
-- **DO** place `package:` imports before relative imports.
-- **DO** specify exports in a separate section after all imports.
-- **DO** sort sections alphabetically.
+- **СЛЕДУЕТ** размещать импорты `dart:` перед другими импортами.
+- **СЛЕДУЕТ** размещать импорты `package:` перед относительными импортами.
+- **СЛЕДУЕТ** размещать экспорты в отдельной секции после всех импортов.
+- **СЛЕДУЕТ** сортировать секции по алфавиту.
 
-### 1.3. Formatting
+### 1.3. Форматирование
 
-- **DO** format your code using `dart format`.
-- **CONSIDER** changing your code to make it more formatter-friendly (e.g., shortening long identifiers, simplifying nested expressions).
-- **PREFER** lines 80 characters or fewer.
-- **DO** use curly braces for all flow control statements (`if`, `for`, `while`, `do`, `try`, `catch`, `finally`).
+- **СЛЕДУЕТ** форматировать код с помощью `dart format`.
+- **РАССМОТРИТЕ** возможность изменить код, чтобы он лучше форматировался автоматически (например, укоротить длинные идентификаторы, упростить вложенные выражения).
+- **РЕКОМЕНДУЕТСЯ** строки длиной не более 80 символов.
+- **СЛЕДУЕТ** использовать фигурные скобки для всех управляющих конструкций (`if`, `for`, `while`, `do`, `try`, `catch`, `finally`).
 
-## 2. Documentation
+## 2. Документация
 
-### 2.1. Comments
+### 2.1. Комментарии
 
-- **DO** format comments like sentences (capitalize the first word, end with a period).
-- **DON'T** use block comments (`/* ... */`) for documentation; use `//` for regular comments.
+- **СЛЕДУЕТ** оформлять комментарии как предложения (с заглавной буквы, с точкой в конце).
+- **НЕ СЛЕДУЕТ** использовать блочные комментарии (`/* ... */`) для документации; для обычных комментариев — `//`.
 
-### 2.2. Doc Comments
+### 2.2. Doc-комментарии
 
-- **DO** use `///` doc comments to document members and types.
-- **PREFER** writing doc comments for public APIs.
-- **CONSIDER** writing a library-level doc comment.
-- **CONSIDER** writing doc comments for private APIs.
-- **DO** start doc comments with a single-sentence summary.
-- **DO** separate the first sentence of a doc comment into its own paragraph.
-- **AVOID** redundancy with the surrounding context (e.g., don't repeat the class name in its doc comment).
-- **PREFER** starting comments of a function or method with third-person verbs if its main purpose is a side effect (e.g., "Connects to...").
-- **PREFER** starting a non-boolean variable or property comment with a noun phrase (e.g., "The current day...").
-- **PREFER** starting a boolean variable or property comment with "Whether" followed by a noun or gerund phrase (e.g., "Whether the modal is...").
-- **PREFER** a noun phrase or non-imperative verb phrase for a function or method if returning a value is its primary purpose.
-- **DON'T** write documentation for both the getter and setter of a property.
-- **PREFER** starting library or type comments with noun phrases.
-- **CONSIDER** including code samples in doc comments using triple backticks.
-- **DO** use square brackets (`[]`) in doc comments to refer to in-scope identifiers (e.g., `[StateError]`, `[anotherMethod()]`, `[Duration.inDays]`, `[Point.new]`).
-- **DO** use prose to explain parameters, return values, and exceptions.
-- **DO** put doc comments before metadata annotations.
+- **СЛЕДУЕТ** использовать `///` для документирования членов и типов.
+- **РЕКОМЕНДУЕТСЯ** писать doc-комментарии для публичных API.
+- **РАССМОТРИТЕ** возможность написать doc-комментарий уровня библиотеки.
+- **РАССМОТРИТЕ** возможность писать doc-комментарии и для приватных API.
+- **СЛЕДУЕТ** начинать doc-комментарий с одного предложения-резюме.
+- **СЛЕДУЕТ** выделять первое предложение doc-комментария в отдельный абзац.
+- **ИЗБЕГАЙТЕ** избыточности с окружающим контекстом (например, не повторяйте имя класса в его doc-комментарии).
+- **РЕКОМЕНДУЕТСЯ** начинать комментарии функции/метода с глагола в третьем лице, если основная цель — побочный эффект (например, «Connects to...»).
+- **РЕКОМЕНДУЕТСЯ** начинать комментарий не-булевой переменной/свойства с именной группы (например, «The current day...»).
+- **РЕКОМЕНДУЕТСЯ** начинать комментарий булевой переменной/свойства со «Whether» с последующей именной группой или герундием (например, «Whether the modal is...»).
+- **РЕКОМЕНДУЕТСЯ** использовать именную группу или неимперативный глагол, если основная цель функции/метода — вернуть значение.
+- **НЕ СЛЕДУЕТ** писать документацию и для геттера, и для сеттера одного свойства.
+- **РЕКОМЕНДУЕТСЯ** начинать комментарии библиотек или типов с именной группы.
+- **РАССМОТРИТЕ** возможность включить примеры кода в doc-комментарии (тройные обратные кавычки).
+- **СЛЕДУЕТ** использовать квадратные скобки (`[]`) для ссылок на видимые в области идентификаторы (например, `[StateError]`, `[anotherMethod()]`, `[Duration.inDays]`, `[Point.new]`).
+- **СЛЕДУЕТ** объяснять параметры, возвращаемые значения и исключения в виде прозы.
+- **СЛЕДУЕТ** размещать doc-комментарии перед метаданными-аннотациями.
 
 ### 2.3. Markdown
 
-- **AVOID** using markdown excessively.
-- **AVOID** using HTML for formatting.
-- **PREFER** backtick fences (```) for code blocks.
+- **ИЗБЕГАЙТЕ** избыточного использования markdown.
+- **ИЗБЕГАЙТЕ** использования HTML для форматирования.
+- **РЕКОМЕНДУЕТСЯ** использовать тройные обратные кавычки (```) для блоков кода.
 
-### 2.4. Writing
+### 2.4. Стиль изложения
 
-- **PREFER** brevity.
-- **AVOID** abbreviations and acronyms unless they are obvious.
-- **PREFER** using "this" instead of "the" to refer to a member's instance.
+- **РЕКОМЕНДУЕТСЯ** краткость.
+- **ИЗБЕГАЙТЕ** аббревиатур и сокращений, кроме очевидных.
+- **РЕКОМЕНДУЕТСЯ** использовать «this» вместо «the» при ссылке на экземпляр члена.
 
-## 3. Usage
+## 3. Использование
 
-### 3.1. Libraries
+### 3.1. Библиотеки
 
-- **DO** use strings in `part of` directives.
-- **DON'T** import libraries that are inside the `src` directory of another package.
-- **DON'T** allow an import path to reach into or out of `lib`.
-- **PREFER** relative import paths when not crossing the `lib` boundary.
+- **СЛЕДУЕТ** использовать строки в директивах `part of`.
+- **НЕ СЛЕДУЕТ** импортировать библиотеки, находящиеся в каталоге `src` другого пакета.
+- **НЕ СЛЕДУЕТ** допускать, чтобы путь импорта «заходил» в `lib` или «выходил» из него.
+- **РЕКОМЕНДУЕТСЯ** использовать относительные пути импорта, не пересекая границу `lib`.
 
-### 3.2. Null Safety
+### 3.2. Null-безопасность
 
-- **DON'T** explicitly initialize variables to `null`.
-- **DON'T** use an explicit default value of `null`.
-- **DON'T** use `true` or `false` in equality operations (e.g., `if (nonNullableBool == true)`).
-- **AVOID** `late` variables if you need to check whether they are initialized; prefer nullable types.
-- **CONSIDER** type promotion or null-check patterns for using nullable types.
+- **НЕ СЛЕДУЕТ** явно инициализировать переменные значением `null`.
+- **НЕ СЛЕДУЕТ** использовать явное значение по умолчанию `null`.
+- **НЕ СЛЕДУЕТ** использовать `true` или `false` в проверках равенства (например, `if (nonNullableBool == true)`).
+- **ИЗБЕГАЙТЕ** `late`-переменных, если нужно проверять их инициализацию; предпочитайте nullable-типы.
+- **РАССМОТРИТЕ** type promotion или паттерны проверки на null для использования nullable-типов.
 
-### 3.3. Strings
+### 3.3. Строки
 
-- **DO** use adjacent strings to concatenate string literals.
-- **PREFER** using interpolation (`$variable`, `${expression}`) to compose strings and values.
-- **AVOID** using curly braces in interpolation when not needed (e.g., `'$name'` instead of `'${name}'`).
+- **СЛЕДУЕТ** использовать соседние строки для конкатенации литералов.
+- **РЕКОМЕНДУЕТСЯ** использовать интерполяцию (`$variable`, `${expression}`) для составления строк.
+- **ИЗБЕГАЙТЕ** фигурных скобок в интерполяции, когда они не нужны (например, `'$name'` вместо `'${name}'`).
 
-### 3.4. Collections
+### 3.4. Коллекции
 
-- **DO** use collection literals (`[]`, `{}`, `<type>{}`) when possible.
-- **DON'T** use `.length` to check if a collection is empty; use `.isEmpty` or `.isNotEmpty`.
-- **AVOID** using `Iterable.forEach()` with a function literal; prefer `for-in` loops.
-- **DON'T** use `List.from()` unless you intend to change the type of the result; prefer `.toList()`.
-- **DO** use `whereType()` to filter a collection by type.
-- **AVOID** using `cast()` when a nearby operation (like `List<T>.from()` or `map<T>()`) will do.
+- **СЛЕДУЕТ** использовать литералы коллекций (`[]`, `{}`, `<type>{}`), когда это возможно.
+- **НЕ СЛЕДУЕТ** использовать `.length` для проверки пустоты коллекции; используйте `.isEmpty` или `.isNotEmpty`.
+- **ИЗБЕГАЙТЕ** `Iterable.forEach()` с литералом функции; предпочитайте циклы `for-in`.
+- **НЕ СЛЕДУЕТ** использовать `List.from()`, если только вы не хотите изменить тип результата; предпочитайте `.toList()`.
+- **СЛЕДУЕТ** использовать `whereType()` для фильтрации коллекции по типу.
+- **ИЗБЕГАЙТЕ** `cast()`, если рядом подойдёт операция вроде `List<T>.from()` или `map<T>()`.
 
-### 3.5. Functions
+### 3.5. Функции
 
-- **DO** use a function declaration to bind a function to a name.
-- **DON'T** create a lambda when a tear-off will do (e.g., `list.forEach(print)` instead of `list.forEach((e) => print(e))`).
+- **СЛЕДУЕТ** использовать объявление функции, чтобы привязать функцию к имени.
+- **НЕ СЛЕДУЕТ** создавать лямбду, если достаточно tear-off (например, `list.forEach(print)` вместо `list.forEach((e) => print(e))`).
 
-### 3.6. Variables
+### 3.6. Переменные
 
-- **DO** follow a consistent rule for `var` and `final` on local variables (either `final` for non-reassigned and `var` for reassigned, or `var` for all locals).
-- **AVOID** storing what you can calculate (e.g., don't store `area` if you have `radius`).
+- **СЛЕДУЕТ** придерживаться единого правила для `var` и `final` у локальных переменных (либо `final` для тех, что не переприсваиваются, и `var` для тех, что переприсваиваются, либо `var` для всех локальных).
+- **ИЗБЕГАЙТЕ** хранить то, что можно вычислить (например, не храните `area`, если есть `radius`).
 
-### 3.7. Members
+### 3.7. Члены
 
-- **DON'T** wrap a field in a getter and setter unnecessarily.
-- **PREFER** using a `final` field to make a read-only property.
-- **CONSIDER** using `=>` for simple members (getters, setters, single-expression methods).
-- **DON'T** use `this.` except to redirect to a named constructor or to avoid shadowing.
-- **DO** initialize fields at their declaration when possible.
+- **НЕ СЛЕДУЕТ** без необходимости оборачивать поле в геттер/сеттер.
+- **РЕКОМЕНДУЕТСЯ** использовать `final`-поле для свойства только для чтения.
+- **РАССМОТРИТЕ** использование `=>` для простых членов (геттеров, сеттеров, методов в одно выражение).
+- **НЕ СЛЕДУЕТ** использовать `this.`, кроме как для перенаправления к именованному конструктору или во избежание затенения.
+- **СЛЕДУЕТ** инициализировать поля при объявлении, когда возможно.
 
-### 3.8. Constructors
+### 3.8. Конструкторы
 
-- **DO** use initializing formals (`this.field`) when possible.
-- **DON'T** use `late` when a constructor initializer list will do.
-- **DO** use `;` instead of `{}` for empty constructor bodies.
-- **DON'T** use `new`.
-- **DON'T** use `const` redundantly in constant contexts.
+- **СЛЕДУЕТ** использовать инициализирующие параметры (`this.field`), когда возможно.
+- **НЕ СЛЕДУЕТ** использовать `late`, если достаточно списка инициализации конструктора.
+- **СЛЕДУЕТ** использовать `;` вместо `{}` для пустых тел конструкторов.
+- **НЕ СЛЕДУЕТ** использовать `new`.
+- **НЕ СЛЕДУЕТ** избыточно использовать `const` в константных контекстах.
 
-### 3.9. Error Handling
+### 3.9. Обработка ошибок
 
-- **AVOID** `catch` clauses without `on` clauses.
-- **DON'T** discard errors from `catch` clauses without `on` clauses.
-- **DO** throw objects that implement `Error` only for programmatic errors.
-- **DON'T** explicitly catch `Error` or types that implement it.
-- **DO** use `rethrow` to rethrow a caught exception to preserve the original stack trace.
+- **ИЗБЕГАЙТЕ** `catch` без `on`-клаузы.
+- **НЕ СЛЕДУЕТ** «глотать» ошибки в `catch` без `on`-клаузы.
+- **СЛЕДУЕТ** бросать объекты, реализующие `Error`, только для программных ошибок.
+- **НЕ СЛЕДУЕТ** явно ловить `Error` или типы, его реализующие.
+- **СЛЕДУЕТ** использовать `rethrow` для повторного выброса пойманного исключения с сохранением исходного стека.
 
-### 3.10. Asynchrony
+### 3.10. Асинхронность
 
-- **PREFER** `async`/`await` over using raw `Future`s.
-- **DON'T** use `async` when it has no useful effect.
-- **CONSIDER** using higher-order methods to transform a stream.
-- **AVOID** using `Completer` directly.
+- **РЕКОМЕНДУЕТСЯ** `async`/`await` вместо «сырых» `Future`.
+- **НЕ СЛЕДУЕТ** использовать `async`, если он не даёт полезного эффекта.
+- **РАССМОТРИТЕ** использование высокоуровневых методов для преобразования потоков.
+- **ИЗБЕГАЙТЕ** прямого использования `Completer`.
 
-## 4. API Design
+## 4. Дизайн API
 
-### 4.1. Names
+### 4.1. Имена
 
-- **DO** use terms consistently.
-- **AVOID** abbreviations unless more common than the unabbreviated term.
-- **PREFER** putting the most descriptive noun last (e.g., `pageCount`).
-- **CONSIDER** making the code read like a sentence when using the API.
-- **PREFER** a noun phrase for a non-boolean property or variable.
-- **PREFER** a non-imperative verb phrase for a boolean property or variable (e.g., `isEnabled`, `canClose`).
-- **CONSIDER** omitting the verb for a named boolean parameter (e.g., `growable: true`).
-- **PREFER** the "positive" name for a boolean property or variable (e.g., `isConnected` over `isDisconnected`).
-- **PREFER** an imperative verb phrase for a function or method whose main purpose is a side effect (e.g., `list.add()`, `window.refresh()`).
-- **PREFER** a noun phrase or non-imperative verb phrase for a function or method if returning a value is its primary purpose (e.g., `list.elementAt(3)`).
-- **CONSIDER** an imperative verb phrase for a function or method if you want to draw attention to the work it performs (e.g., `database.downloadData()`).
-- **AVOID** starting a method name with `get`.
-- **PREFER** naming a method `to___()` if it copies the object's state to a new object (e.g., `toList()`).
-- **PREFER** naming a method `as___()` if it returns a different representation backed by the original object (e.g., `asMap()`).
-- **AVOID** describing the parameters in the function's or method's name.
-- **DO** follow existing mnemonic conventions when naming type parameters (e.g., `E` for elements, `K`, `V` for map keys/values, `T`, `S`, `U` for general types).
+- **СЛЕДУЕТ** использовать термины последовательно.
+- **ИЗБЕГАЙТЕ** аббревиатур, кроме случаев, когда они общеупотребительнее полной формы.
+- **РЕКОМЕНДУЕТСЯ** ставить наиболее описательное существительное в конце (например, `pageCount`).
+- **РАССМОТРИТЕ** возможность строить API так, чтобы код читался как предложение.
+- **РЕКОМЕНДУЕТСЯ** именная группа для не-булевого свойства или переменной.
+- **РЕКОМЕНДУЕТСЯ** неимперативная глагольная группа для булевого свойства/переменной (например, `isEnabled`, `canClose`).
+- **РАССМОТРИТЕ** возможность опускать глагол в имени булевого параметра (например, `growable: true`).
+- **РЕКОМЕНДУЕТСЯ** «положительное» имя для булевого свойства/переменной (например, `isConnected` лучше, чем `isDisconnected`).
+- **РЕКОМЕНДУЕТСЯ** императивная глагольная группа для функции/метода, основная цель которого — побочный эффект (например, `list.add()`, `window.refresh()`).
+- **РЕКОМЕНДУЕТСЯ** именная или неимперативная глагольная группа, если основная цель функции/метода — вернуть значение (например, `list.elementAt(3)`).
+- **РАССМОТРИТЕ** императивную глагольную группу, если хотите подчеркнуть выполняемую работу (например, `database.downloadData()`).
+- **ИЗБЕГАЙТЕ** имена методов, начинающиеся с `get`.
+- **РЕКОМЕНДУЕТСЯ** именовать метод `to___()`, если он копирует состояние объекта в новый объект (например, `toList()`).
+- **РЕКОМЕНДУЕТСЯ** именовать метод `as___()`, если он возвращает иное представление, опирающееся на исходный объект (например, `asMap()`).
+- **ИЗБЕГАЙТЕ** описывать параметры в имени функции/метода.
+- **СЛЕДУЕТ** придерживаться сложившихся мнемонических соглашений при именовании параметров типов (например, `E` — для элементов, `K`, `V` — для ключей/значений map, `T`, `S`, `U` — для общих типов).
 
-### 4.2. Libraries
+### 4.2. Библиотеки
 
-- **PREFER** making declarations private (`_`).
-- **CONSIDER** declaring multiple classes in the same library if they logically belong together.
+- **РЕКОМЕНДУЕТСЯ** делать объявления приватными (`_`).
+- **РАССМОТРИТЕ** возможность объявить несколько классов в одной библиотеке, если они логически связаны.
 
-### 4.3. Classes and Mixins
+### 4.3. Классы и миксины
 
-- **AVOID** defining a one-member abstract class when a simple function (`typedef`) will do.
-- **AVOID** defining a class that contains only static members; prefer top-level functions/variables or a library.
-- **AVOID** extending a class that isn't intended to be subclassed.
-- **DO** use class modifiers (e.g., `final`, `interface`, `sealed`) to control if your class can be extended.
-- **AVOID** implementing a class that isn't intended to be an interface.
-- **DO** use class modifiers to control if your class can be an interface.
-- **PREFER** defining a pure mixin or pure class to a `mixin class`.
+- **ИЗБЕГАЙТЕ** определять абстрактный класс с одним членом, если хватит простой функции (`typedef`).
+- **ИЗБЕГАЙТЕ** определения класса, состоящего только из статических членов; предпочитайте функции/переменные верхнего уровня или библиотеку.
+- **ИЗБЕГАЙТЕ** наследования от класса, не предназначенного для наследования.
+- **СЛЕДУЕТ** использовать модификаторы класса (`final`, `interface`, `sealed`), чтобы управлять возможностью наследования.
+- **ИЗБЕГАЙТЕ** реализации класса, не предназначенного быть интерфейсом.
+- **СЛЕДУЕТ** использовать модификаторы класса, чтобы управлять возможностью использования его как интерфейса.
+- **РЕКОМЕНДУЕТСЯ** определять чистый mixin или чистый класс вместо `mixin class`.
 
-### 4.4. Constructors
+### 4.4. Конструкторы
 
-- **CONSIDER** making your constructor `const` if the class supports it (all fields are `final` and initialized in the constructor).
+- **РАССМОТРИТЕ** возможность сделать конструктор `const`, если класс это позволяет (все поля `final` и инициализируются в конструкторе).
 
-### 4.5. Members
+### 4.5. Члены
 
-- **PREFER** making fields and top-level variables `final`.
-- **DO** use getters for operations that conceptually access properties (no arguments, returns a result, no user-visible side effects, idempotent).
-- **DO** use setters for operations that conceptually change properties (single argument, no result, changes state, idempotent).
-- **DON'T** define a setter without a corresponding getter.
-- **AVOID** using runtime type tests to fake overloading.
-- **AVOID** public `late final` fields without initializers.
-- **AVOID** returning nullable `Future`, `Stream`, and collection types; prefer empty containers or non-nullable futures of nullable types.
-- **AVOID** returning `this` from methods just to enable a fluent interface; prefer method cascades.
+- **РЕКОМЕНДУЕТСЯ** делать поля и переменные верхнего уровня `final`.
+- **СЛЕДУЕТ** использовать геттеры для операций, концептуально являющихся доступом к свойствам (без аргументов, возвращают результат, без видимых пользователю побочных эффектов, идемпотентны).
+- **СЛЕДУЕТ** использовать сеттеры для операций, концептуально изменяющих свойства (один аргумент, без результата, меняют состояние, идемпотентны).
+- **НЕ СЛЕДУЕТ** определять сеттер без соответствующего геттера.
+- **ИЗБЕГАЙТЕ** проверок типов во время выполнения для имитации перегрузки.
+- **ИЗБЕГАЙТЕ** публичных `late final`-полей без инициализаторов.
+- **ИЗБЕГАЙТЕ** возвращать nullable-`Future`, `Stream` и коллекционные типы; предпочитайте пустые контейнеры или non-nullable Future от nullable-типов.
+- **ИЗБЕГАЙТЕ** возврата `this` из методов только ради «текучего» интерфейса; предпочитайте каскады методов.
 
-### 4.6. Types
+### 4.6. Типы
 
-- **DO** type annotate variables without initializers.
-- **DO** type annotate fields and top-level variables if the type isn't obvious.
-- **DON'T** redundantly type annotate initialized local variables.
-- **DO** annotate return types on function declarations.
-- **DO** annotate parameter types on function declarations.
-- **DON'T** annotate inferred parameter types on function expressions.
-- **DON'T** type annotate initializing formals.
-- **DO** write type arguments on generic invocations that aren't inferred.
-- **DON'T** write type arguments on generic invocations that are inferred.
-- **AVOID** writing incomplete generic types.
-- **DO** annotate with `dynamic` instead of letting inference fail silently.
-- **PREFER** signatures in function type annotations.
-- **DON'T** specify a return type for a setter.
-- **DON'T** use the legacy `typedef` syntax.
-- **PREFER** inline function types over `typedef`s.
-- **PREFER** using function type syntax for parameters.
-- **AVOID** using `dynamic` unless you want to disable static checking.
-- **DO** use `Future<void>` as the return type of asynchronous members that do not produce values.
-- **AVOID** using `FutureOr<T>` as a return type.
+- **СЛЕДУЕТ** аннотировать типом переменные без инициализатора.
+- **СЛЕДУЕТ** аннотировать поля и переменные верхнего уровня, если тип неочевиден.
+- **НЕ СЛЕДУЕТ** избыточно аннотировать тип у инициализированных локальных переменных.
+- **СЛЕДУЕТ** аннотировать возвращаемые типы у объявлений функций.
+- **СЛЕДУЕТ** аннотировать типы параметров у объявлений функций.
+- **НЕ СЛЕДУЕТ** аннотировать выводимые типы параметров в выражениях-функциях.
+- **НЕ СЛЕДУЕТ** аннотировать типы у инициализирующих параметров.
+- **СЛЕДУЕТ** указывать аргументы типов в обобщённых вызовах, где они не выводятся.
+- **НЕ СЛЕДУЕТ** указывать аргументы типов в обобщённых вызовах, где они выводятся.
+- **ИЗБЕГАЙТЕ** неполных обобщённых типов.
+- **СЛЕДУЕТ** аннотировать `dynamic`, чем позволять выводу молча провалиться.
+- **РЕКОМЕНДУЕТСЯ** использовать сигнатуры в аннотациях типов функций.
+- **НЕ СЛЕДУЕТ** указывать возвращаемый тип у сеттера.
+- **НЕ СЛЕДУЕТ** использовать устаревший синтаксис `typedef`.
+- **РЕКОМЕНДУЕТСЯ** инлайн-типы функций вместо `typedef`.
+- **РЕКОМЕНДУЕТСЯ** использовать синтаксис типа функции для параметров.
+- **ИЗБЕГАЙТЕ** `dynamic`, кроме случаев, когда хотите отключить статическую проверку.
+- **СЛЕДУЕТ** использовать `Future<void>` как возвращаемый тип асинхронных членов, не возвращающих значения.
+- **ИЗБЕГАЙТЕ** использования `FutureOr<T>` как возвращаемого типа.
 
-### 4.7. Parameters
+### 4.7. Параметры
 
-- **AVOID** positional boolean parameters.
-- **AVOID** optional positional parameters if the user may want to omit earlier parameters.
-- **AVOID** mandatory parameters that accept a special "no argument" value.
-- **DO** use inclusive start and exclusive end parameters to accept a range.
+- **ИЗБЕГАЙТЕ** позиционных булевых параметров.
+- **ИЗБЕГАЙТЕ** опциональных позиционных параметров, если пользователь может захотеть пропустить более ранние.
+- **ИЗБЕГАЙТЕ** обязательных параметров, принимающих специальное «отсутствующее» значение.
+- **СЛЕДУЕТ** использовать включающее начало и исключающий конец при приёме диапазона.
 
-### 4.8. Equality
+### 4.8. Равенство
 
-- **DO** override `hashCode` if you override `==`.
-- **DO** make your `==` operator obey the mathematical rules of equality (reflexive, symmetric, transitive, consistent).
-- **AVOID** defining custom equality for mutable classes.
-- **DON'T** make the parameter to `==` nullable.
+- **СЛЕДУЕТ** переопределять `hashCode`, если переопределили `==`.
+- **СЛЕДУЕТ** делать оператор `==` подчиняющимся математическим правилам равенства (рефлексивность, симметрия, транзитивность, согласованность).
+- **ИЗБЕГАЙТЕ** определения собственного равенства для изменяемых классов.
+- **НЕ СЛЕДУЕТ** делать параметр `==` nullable.
 
-_Sources:_
+_Источники:_
 
 - [Effective Dart: Style](https://dart.dev/effective-dart/style)
 - [Effective Dart: Documentation](https://dart.dev/effective-dart/documentation)

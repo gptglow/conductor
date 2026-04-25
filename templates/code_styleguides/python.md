@@ -1,37 +1,37 @@
-# Google Python Style Guide Summary
+# Краткое руководство по Python (Google Python Style Guide)
 
-This document summarizes key rules and best practices from the Google Python Style Guide.
+Этот документ обобщает ключевые правила и практики из Google Python Style Guide.
 
-## 1. Python Language Rules
-- **Linting:** Run `pylint` on your code to catch bugs and style issues.
-- **Imports:** Use `import x` for packages/modules. Use `from x import y` only when `y` is a submodule.
-- **Exceptions:** Use built-in exception classes. Do not use bare `except:` clauses.
-- **Global State:** Avoid mutable global state. Module-level constants are okay and should be `ALL_CAPS_WITH_UNDERSCORES`.
-- **Comprehensions:** Use for simple cases. Avoid for complex logic where a full loop is more readable.
-- **Default Argument Values:** Do not use mutable objects (like `[]` or `{}`) as default values.
-- **True/False Evaluations:** Use implicit false (e.g., `if not my_list:`). Use `if foo is None:` to check for `None`.
-- **Type Annotations:** Strongly encouraged for all public APIs.
+## 1. Правила языка Python
+- **Линтинг:** Запускайте `pylint` для отлова багов и проблем со стилем.
+- **Импорты:** Используйте `import x` для пакетов/модулей. `from x import y` — только если `y` является подмодулем.
+- **Исключения:** Используйте встроенные классы исключений. Не используйте «голые» `except:`.
+- **Глобальное состояние:** избегайте изменяемого глобального состояния. Константы уровня модуля допустимы и должны именоваться `ALL_CAPS_WITH_UNDERSCORES`.
+- **Comprehensions:** используйте для простых случаев. Для сложной логики предпочитайте обычный цикл — он читаемее.
+- **Значения аргументов по умолчанию:** не используйте изменяемые объекты (вроде `[]` или `{}`) как значения по умолчанию.
+- **Проверки True/False:** используйте «неявную ложь» (например, `if not my_list:`). Используйте `if foo is None:` для проверки на `None`.
+- **Аннотации типов:** настоятельно рекомендуются для всех публичных API.
 
-## 2. Python Style Rules
-- **Line Length:** Maximum 80 characters.
-- **Indentation:** 4 spaces per indentation level. Never use tabs.
-- **Blank Lines:** Two blank lines between top-level definitions (classes, functions). One blank line between method definitions.
-- **Whitespace:** Avoid extraneous whitespace. Surround binary operators with single spaces.
-- **Docstrings:** Use `"""triple double quotes"""`. Every public module, function, class, and method must have a docstring.
-  - **Format:** Start with a one-line summary. Include `Args:`, `Returns:`, and `Raises:` sections.
-- **Strings:** Use f-strings for formatting. Be consistent with single (`'`) or double (`"`) quotes.
-- **`TODO` Comments:** Use `TODO(username): Fix this.` format.
-- **Imports Formatting:** Imports should be on separate lines and grouped: standard library, third-party, and your own application's imports.
+## 2. Правила стиля Python
+- **Длина строки:** максимум 80 символов.
+- **Отступы:** 4 пробела на уровень. Никогда не используйте табуляцию.
+- **Пустые строки:** две пустые строки между определениями верхнего уровня (классами, функциями). Одна пустая строка между методами.
+- **Пробелы:** избегайте лишних пробелов. Бинарные операторы окружайте одиночными пробелами.
+- **Docstrings:** используйте `"""тройные двойные кавычки"""`. Каждый публичный модуль, функция, класс и метод должны иметь docstring.
+  - **Формат:** начинается с однострочного резюме. Включает разделы `Args:`, `Returns:` и `Raises:`.
+- **Строки:** для форматирования используйте f-строки. Будьте последовательны с одинарными (`'`) или двойными (`"`) кавычками.
+- **Комментарии `TODO`:** используйте формат `TODO(username): Fix this.`.
+- **Форматирование импортов:** импорты — на отдельных строках, сгруппированные: стандартная библиотека, сторонние пакеты, импорты вашего приложения.
 
-## 3. Naming
-- **General:** `snake_case` for modules, functions, methods, and variables.
-- **Classes:** `PascalCase`.
-- **Constants:** `ALL_CAPS_WITH_UNDERSCORES`.
-- **Internal Use:** Use a single leading underscore (`_internal_variable`) for internal module/class members.
+## 3. Именование
+- **Общее:** `snake_case` для модулей, функций, методов и переменных.
+- **Классы:** `PascalCase`.
+- **Константы:** `ALL_CAPS_WITH_UNDERSCORES`.
+- **Внутреннее использование:** одно подчёркивание в начале (`_internal_variable`) для внутренних членов модуля/класса.
 
-## 4. Main
-- All executable files should have a `main()` function that contains the main logic, called from a `if __name__ == '__main__':` block.
+## 4. Точка входа
+- Все исполняемые файлы должны иметь функцию `main()`, содержащую основную логику и вызываемую из блока `if __name__ == '__main__':`.
 
-**BE CONSISTENT.** When editing code, match the existing style.
+**БУДЬТЕ ПОСЛЕДОВАТЕЛЬНЫ.** Редактируя код, придерживайтесь существующего стиля.
 
-*Source: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)*
+*Источник: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)*

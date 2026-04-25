@@ -1,48 +1,48 @@
-# Effective Go Style Guide Summary
+# Краткое руководство по Go (Effective Go)
 
-This document summarizes key rules and best practices from the official "Effective Go" guide for writing idiomatic Go code.
+Этот документ обобщает ключевые правила и практики из официального руководства «Effective Go» по написанию идиоматичного кода на Go.
 
-## 1. Formatting
-- **`gofmt`:** All Go code **must** be formatted with `gofmt` (or `go fmt`). This is a non-negotiable, automated standard.
-- **Indentation:** Use tabs for indentation (`gofmt` handles this).
-- **Line Length:** Go has no strict line length limit. Let `gofmt` handle line wrapping.
+## 1. Форматирование
+- **`gofmt`:** весь код на Go **должен** быть отформатирован с помощью `gofmt` (или `go fmt`). Это безусловный, автоматизированный стандарт.
+- **Отступы:** для отступов используются табы (этим занимается `gofmt`).
+- **Длина строки:** в Go нет жёсткого ограничения. Доверьте перенос строк `gofmt`.
 
-## 2. Naming
-- **`MixedCaps`:** Use `MixedCaps` or `mixedCaps` for multi-word names. Do not use underscores.
-- **Exported vs. Unexported:** Names starting with an uppercase letter are exported (public). Names starting with a lowercase letter are not exported (private).
-- **Package Names:** Short, concise, single-word, lowercase names.
-- **Getters:** Do not name getters with a `Get` prefix. A getter for a field named `owner` should be named `Owner()`.
-- **Interface Names:** One-method interfaces are named by the method name plus an `-er` suffix (e.g., `Reader`, `Writer`).
+## 2. Именование
+- **`MixedCaps`:** многословные имена записываются как `MixedCaps` или `mixedCaps`. Подчёркивания не используются.
+- **Экспортируемые vs неэкспортируемые:** имена с заглавной буквы экспортируются (публичные). Имена со строчной — нет (приватные).
+- **Имена пакетов:** короткие, лаконичные, в одно слово, в нижнем регистре.
+- **Геттеры:** не называйте геттеры с префиксом `Get`. Геттер для поля `owner` должен называться `Owner()`.
+- **Имена интерфейсов:** интерфейсы с одним методом обычно именуются по методу с суффиксом `-er` (например, `Reader`, `Writer`).
 
-## 3. Control Structures
-- **`if`:** No parentheses around the condition. Braces are mandatory. Can include an initialization statement (e.g., `if err := file.Chmod(0664); err != nil`).
-- **`for`:** Go's only looping construct. Unifies `for` and `while`. Use `for...range` to iterate over slices, maps, strings, and channels.
-- **`switch`:** More general than in C. Cases do not fall through by default (use `fallthrough` explicitly). Can be used without an expression to function as a cleaner `if-else-if` chain.
+## 3. Управляющие конструкции
+- **`if`:** без круглых скобок вокруг условия. Фигурные скобки обязательны. Можно включать инициализирующее выражение (например, `if err := file.Chmod(0664); err != nil`).
+- **`for`:** единственная конструкция цикла в Go. Объединяет `for` и `while`. Используйте `for...range` для перебора срезов, словарей, строк и каналов.
+- **`switch`:** более общий, чем в C. По умолчанию ветви не «проваливаются» (используйте явный `fallthrough`). Можно использовать без выражения как более чистую цепочку `if-else-if`.
 
-## 4. Functions
-- **Multiple Returns:** Functions can return multiple values. This is the standard way to return a result and an error (e.g., `value, err`).
-- **Named Result Parameters:** Return parameters can be named. This can make code clearer and more concise.
-- **`defer`:** Schedules a function call to be run immediately before the function executing `defer` returns. Use it for cleanup tasks like closing files.
+## 4. Функции
+- **Множественные возвращаемые значения:** функции могут возвращать несколько значений. Это стандартный способ возвращать результат и ошибку (например, `value, err`).
+- **Именованные результаты:** возвращаемым параметрам можно дать имена. Это иногда делает код яснее и короче.
+- **`defer`:** планирует вызов функции непосредственно перед выходом из функции, выполнившей `defer`. Используется для операций очистки, например закрытия файлов.
 
-## 5. Data
-- **`new` vs. `make`:**
-  - `new(T)`: Allocates memory for a new item of type `T`, zeroes it, and returns a pointer (`*T`).
-  - `make(T, ...)`: Creates and initializes slices, maps, and channels only. Returns an initialized value of type `T` (not a pointer).
-- **Slices:** The preferred way to work with sequences. They are more flexible than arrays.
-- **Maps:** Use the "comma ok" idiom to check for the existence of a key: `value, ok := myMap[key]`.
+## 5. Данные
+- **`new` vs `make`:**
+  - `new(T)`: выделяет память под новый элемент типа `T`, обнуляет её и возвращает указатель (`*T`).
+  - `make(T, ...)`: создаёт и инициализирует только срезы, словари и каналы. Возвращает инициализированное значение типа `T` (не указатель).
+- **Срезы:** предпочтительный способ работать с последовательностями. Гибче массивов.
+- **Словари (map):** для проверки наличия ключа используйте идиому «comma ok»: `value, ok := myMap[key]`.
 
-## 6. Interfaces
-- **Implicit Implementation:** A type implements an interface by implementing its methods. No `implements` keyword is needed.
-- **Small Interfaces:** Prefer many small interfaces over one large one. The standard library is full of single-method interfaces (e.g., `io.Reader`).
+## 6. Интерфейсы
+- **Неявная реализация:** тип реализует интерфейс, если реализует его методы. Ключевого слова `implements` нет.
+- **Маленькие интерфейсы:** предпочитайте множество маленьких интерфейсов одному большому. В стандартной библиотеке полно одно-методных интерфейсов (например, `io.Reader`).
 
-## 7. Concurrency
-- **Share Memory By Communicating:** This is the core philosophy. Do not communicate by sharing memory; instead, share memory by communicating.
-- **Goroutines:** Lightweight, concurrently executing functions. Start one with the `go` keyword.
-- **Channels:** Typed conduits for communication between goroutines. Use `make` to create them.
+## 7. Конкуррентность
+- **Делитесь памятью через коммуникацию:** ключевая философия. Не общайтесь, разделяя память; разделяйте память, общаясь.
+- **Goroutines:** легковесные параллельно выполняющиеся функции. Запускаются ключевым словом `go`.
+- **Каналы:** типизированные «каналы связи» между горутинами. Создаются через `make`.
 
-## 8. Errors
-- **`error` type:** The built-in `error` interface is the standard way to handle errors.
-- **Explicit Error Handling:** Do not discard errors with the blank identifier (`_`). Check for errors explicitly.
-- **`panic`:** Reserved for truly exceptional, unrecoverable situations. Generally, libraries should not panic.
+## 8. Ошибки
+- **Тип `error`:** встроенный интерфейс `error` — стандартный способ обработки ошибок.
+- **Явная обработка ошибок:** не отбрасывайте ошибки через blank identifier (`_`). Проверяйте ошибки явно.
+- **`panic`:** оставлен для действительно исключительных и невосстанавливаемых ситуаций. Библиотеки в общем случае не должны паниковать.
 
-*Source: [Effective Go](https://go.dev/doc/effective_go)*
+*Источник: [Effective Go](https://go.dev/doc/effective_go)*

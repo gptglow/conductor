@@ -1,113 +1,113 @@
-# Google C++ Style Guide Summary
+# Краткое руководство по C++ (Google C++ Style Guide)
 
-## 1. Naming
-- **General:** Optimize for readability. Be descriptive but concise. Use inclusive language.
-- **Files:** `.h` (headers), `.cc` (source). Lowercase with underscores (`_`) or dashes (`-`). Be consistent.
-- **Types:** PascalCase (`MyClass`, `MyEnum`). Use `int` by default; use `<cstdint>` (`int32_t`) if size matters.
-- **Concepts:** PascalCase (`MyConcept`).
-- **Variables:** snake_case (`my_var`). Class members end with underscore (`my_member_`), struct members do not.
-- **Constants/Enumerators:** `k` + PascalCase (`kDays`, `kOk`).
-- **Template Parameters:** PascalCase for types (`T`, `MyType`), snake_case/kPascalCase for non-types (`N`, `kLimit`).
-- **Functions:** PascalCase (`GetValue()`).
-- **Accessors/Mutators:** snake_case. `count()` (not `GetCount`), `set_count(v)`.
-- **Namespaces:** lowercase (`web_search`).
-- **Macros:** ALL_CAPS (`MY_MACRO`).
+## 1. Именование
+- **Общее:** оптимизируйте под читаемость. Будьте описательны, но кратки. Используйте инклюзивные формулировки.
+- **Файлы:** `.h` (заголовки), `.cc` (исходники). Нижний регистр с подчёркиванием (`_`) или дефисом (`-`). Будьте последовательны.
+- **Типы:** PascalCase (`MyClass`, `MyEnum`). По умолчанию используйте `int`; если важен размер — `<cstdint>` (`int32_t`).
+- **Концепты (Concepts):** PascalCase (`MyConcept`).
+- **Переменные:** snake_case (`my_var`). Поля классов оканчиваются подчёркиванием (`my_member_`), поля структур — нет.
+- **Константы и значения enum:** `k` + PascalCase (`kDays`, `kOk`).
+- **Параметры шаблонов:** PascalCase для типов (`T`, `MyType`), snake_case/kPascalCase для не-типов (`N`, `kLimit`).
+- **Функции:** PascalCase (`GetValue()`).
+- **Аксессоры/мутаторы:** snake_case. `count()` (а не `GetCount`), `set_count(v)`.
+- **Пространства имён:** нижний регистр (`web_search`).
+- **Макросы:** ALL_CAPS (`MY_MACRO`).
 
-## 2. Header Files
-- **General:** Every `.cc` usually has a `.h`. Headers must be self-contained.
-- **Guards:** Use `#define <PROJECT>_<PATH>_<FILE>_H_`.
-- **IWYU:** Direct includes only. Do not rely on transitive includes.
-- **Forward Decls:** Avoid. Include headers instead. **Never** forward declare `std::` symbols.
-- **Inline Definitions:** Only short functions (<10 lines) in headers. Must be ODR-safe (`inline` or templates).
-- **Include Order:**
-  1. Related header (`foo.h`)
-  2. C system (`<unistd.h>`)
-  3. C++ standard (`<vector>`)
-  4. Other libraries (`<Python.h>`)
-  5. Project headers (`"base/logging.h"`)
-  *Separate groups with blank lines. Alphabetical within groups.*
+## 2. Заголовочные файлы
+- **Общее:** обычно у каждого `.cc` есть `.h`. Заголовки должны быть самодостаточными.
+- **Защита включения:** используйте `#define <PROJECT>_<PATH>_<FILE>_H_`.
+- **IWYU:** включайте только то, что используется напрямую. Не полагайтесь на транзитивные включения.
+- **Forward-объявления:** избегайте. Включайте заголовки. **Никогда** не объявляйте forward-символы из `std::`.
+- **Inline-определения:** в заголовках только короткие функции (<10 строк). Должны быть ODR-безопасны (`inline` или шаблоны).
+- **Порядок include:**
+  1. Связанный заголовок (`foo.h`)
+  2. Системные C (`<unistd.h>`)
+  3. Стандартная библиотека C++ (`<vector>`)
+  4. Прочие библиотеки (`<Python.h>`)
+  5. Заголовки проекта (`"base/logging.h"`)
+  *Группы разделяйте пустыми строками. Внутри группы — по алфавиту.*
 
-## 3. Formatting
-- **Indentation:** 2 spaces. **Line Length:** 80 chars.
-- **Non-ASCII:** Rare, use UTF-8. Avoid `u8` prefix if possible.
-- **Braces:** `if (cond) { ... }`. **Exception:** Function definition open brace goes on the **next line**.
-- **Switch:** Always include `default`. Use `[[fallthrough]]` for explicit fallthrough.
-- **Literals:** Floating-point must have radix point (`1.0f`).
-- **Calls:** Wrap arguments at paren or 4-space indent.
-- **Init Lists:** Colon on new line, indent 4 spaces.
-- **Namespaces:** No indentation.
-- **Vertical Whitespace:** Use sparingly. Separate related chunks, not code blocks.
-- **Loops/Branching:** Use braces (optional if single line). No space after `(`, space before `{`.
-- **Return:** No parens `return result;`.
-- **Preprocessor:** `#` always at line start.
-- **Pointers:** `char* c` (attached to type).
-- **Templates:** No spaces inside `< >` (`vector<int>`).
-- **Operators:** Space around assignment/binary, no space for unary.
-- **Class Order:** `public`, `protected`, `private`.
-- **Parameter Wrapping:** Wrap parameter lists that don't fit. Use 4-space indent for wrapped parameters.
+## 3. Форматирование
+- **Отступы:** 2 пробела. **Длина строки:** 80 символов.
+- **Не-ASCII:** используйте редко, в UTF-8. По возможности избегайте префикса `u8`.
+- **Скобки:** `if (cond) { ... }`. **Исключение:** открывающая скобка определения функции — на **следующей строке**.
+- **Switch:** всегда указывайте `default`. Используйте `[[fallthrough]]` для явного «провала».
+- **Литералы:** числа с плавающей точкой обязаны иметь точку (`1.0f`).
+- **Вызовы:** аргументы переносите по скобке или с отступом 4 пробела.
+- **Списки инициализации:** двоеточие на новой строке, отступ 4 пробела.
+- **Пространства имён:** без отступа.
+- **Вертикальные пробелы:** используйте экономно. Разделяйте связанные блоки, а не блоки кода.
+- **Циклы/ветвления:** используйте фигурные скобки (для одной строки опционально). Без пробела после `(`, с пробелом перед `{`.
+- **Return:** без скобок: `return result;`.
+- **Препроцессор:** `#` всегда в начале строки.
+- **Указатели:** `char* c` (привязка к типу).
+- **Шаблоны:** без пробелов внутри `< >` (`vector<int>`).
+- **Операторы:** пробел вокруг присваивания/бинарных, без пробела для унарных.
+- **Порядок в классе:** `public`, `protected`, `private`.
+- **Перенос параметров:** перенесите список параметров, если он не помещается. Используйте отступ 4 пробела.
 
-## 4. Classes
-- **Constructors:** `explicit` for single-arg and conversion operators. **Exception:** `std::initializer_list`. No virtual calls in ctors. Use factories for fallible init.
-- **Structs:** Only for passive data. Prefer `struct` over `std::pair` or `std::tuple`.
-- **Copy/Move:** Explicitly `= default` or `= delete`. **Rule of 5:** If defining one, declare all.
-- **Inheritance:** `public` only. Composition > Inheritance. Use `override` (omit `virtual`). No multiple implementation inheritance.
-- **Operator Overloading:** Judicious use only. Binary ops as non-members. Never overload `&&`, `||`, `,`, or unary `&`. No User-Defined Literals.
-- **Access:** Data members `private` (except structs/constants).
-- **Declaration Order:** `public` before `protected` before `private`. Within sections: Types, Constants, Factory, Constructors, Destructor, Methods, Data Members.
+## 4. Классы
+- **Конструкторы:** `explicit` для одноаргументных и операторов преобразования. **Исключение:** `std::initializer_list`. Никаких виртуальных вызовов в конструкторах. Для инициализации, способной завершиться неудачей, используйте фабрики.
+- **Структуры:** только для пассивных данных. Предпочитайте `struct` `std::pair` или `std::tuple`.
+- **Copy/Move:** явно используйте `= default` или `= delete`. **Правило 5:** если объявили один из специальных методов — объявляйте все.
+- **Наследование:** только `public`. Композиция > наследование. Используйте `override` (без `virtual`). Никакого множественного наследования реализации.
+- **Перегрузка операторов:** только осознанная. Бинарные — как не-члены. Никогда не перегружайте `&&`, `||`, `,`, унарный `&`. Никаких пользовательских литералов.
+- **Доступ:** поля — `private` (кроме структур/констант).
+- **Порядок объявлений:** `public` перед `protected` перед `private`. Внутри секций: типы, константы, фабрика, конструкторы, деструктор, методы, поля.
 
-## 5. Functions
-- **Params:** Inputs (`const T&`, `std::string_view`, `std::span` or value) first, then outputs. **Ordering:** Inputs before outputs.
-- **Outputs:** Prefer return values/`std::optional`. For non-optional outputs, use references. For optional outputs, use pointers.
-- **Optional Inputs:** Use `std::optional` for by-value, `const T*` for reference.
-- **Nonmember vs Static:** Prefer nonmember functions in namespaces over static member functions.
-- **Length:** Prefer small (<40 lines).
-- **Overloading:** Use only when behavior is obvious. Document overload sets with a single umbrella comment.
-- **Default Args:** Allowed on non-virtual functions only (value must be fixed/constant).
-- **Trailing Return:** Only when necessary (lambdas).
+## 5. Функции
+- **Параметры:** входные (`const T&`, `std::string_view`, `std::span` или по значению) — первыми, затем выходные.
+- **Выходные:** предпочитайте возвращаемые значения/`std::optional`. Для обязательных выходов — ссылки. Для опциональных — указатели.
+- **Опциональные входные:** `std::optional` для значений, `const T*` для ссылок.
+- **Не-член vs static:** предпочитайте функции в пространствах имён вместо статических методов.
+- **Размер:** предпочитайте короткие функции (<40 строк).
+- **Перегрузка:** только если поведение очевидно. Документируйте набор перегрузок одним общим комментарием.
+- **Аргументы по умолчанию:** разрешены только для невиртуальных функций (значение должно быть фиксированным/константой).
+- **Trailing return:** только когда необходимо (лямбды).
 
-## 6. Scoping
-- **Namespaces:** No `using namespace`. Use `using std::string`. Never add to `namespace std`.
-- **Internal:** Use anonymous namespaces or `static` in `.cc` files. Avoid in headers.
-- **Locals:** Narrowest scope. Initialize at declaration. **Exception:** Declare complex objects outside loops.
-- **Static/Global:** Must be **trivially destructible** (e.g., `constexpr`, raw pointers, arrays). No global `std::string`, `std::map`, smart pointers. Dynamic initialization allowed only for function-static variables.
-- **Thread Local:** `thread_local` must be `constinit` if global. Prefer `thread_local` over other mechanisms.
+## 6. Области видимости
+- **Пространства имён:** никаких `using namespace`. Используйте `using std::string`. Никогда не дополняйте `namespace std`.
+- **Внутренние:** в `.cc` используйте анонимные пространства имён или `static`. Избегайте в заголовках.
+- **Локальные:** минимальная область видимости. Инициализируйте при объявлении. **Исключение:** объявляйте сложные объекты вне циклов.
+- **Static/Global:** должны быть **тривиально разрушаемы** (`constexpr`, сырые указатели, массивы). Никаких глобальных `std::string`, `std::map`, smart-указателей. Динамическая инициализация — только для функционально-статических переменных.
+- **Thread Local:** `thread_local` должен быть `constinit`, если глобален. Предпочитайте `thread_local` другим механизмам.
 
-## 7. Modern C++ Features
-- **Version:** Target **C++20**. Do not use C++23. Consider portability for C++17/20 features. No non-standard extensions.
-- **Modules:** Do not use C++20 Modules.
-- **Coroutines:** Use approved libraries only. Do not roll your own promise or awaitable types.
-- **Concepts:** Prefer C++20 Concepts (`requires`) over `std::enable_if`. Use `requires(Concept<T>)`, not `template<Concept T>`.
-- **R-Value References:** Use only for move ctors/assignment, perfect forwarding, or consuming `*this`.
-- **Smart Pointers:** `std::unique_ptr` (exclusive), `std::shared_ptr` (shared). No `std::auto_ptr`.
-- **Auto:** Use when type is obvious (`make_unique`, iterators). Avoid for public APIs.
-- **CTAD:** Use only if explicitly supported (deduction guides exist).
-- **Structured Bindings:** Use for pairs/tuples. Comment aliased field names.
-- **Nullptr:** Use `nullptr`, never `NULL` or `0`.
-- **Constexpr:** Use `constexpr`/`consteval` for constants/functions whenever possible. Use `constinit` for static initialization.
-- **Noexcept:** Specify when useful/correct. Prefer unconditional `noexcept` if exceptions are disabled.
-- **Lambdas:** Prefer explicit captures (`[&x]`) if escaping scope. Avoid `std::bind`.
-- **Initialization:** Prefer brace init. **Designated Initializers:** Allowed (C++20 ordered form only).
-- **Casts:** Use C++ casts (`static_cast`). Use `std::bit_cast` for type punning.
-- **Loops:** Prefer range-based `for`.
+## 7. Возможности современного C++
+- **Версия:** ориентир — **C++20**. Не используйте C++23. Учитывайте переносимость возможностей C++17/20. Никаких нестандартных расширений.
+- **Modules:** не используйте C++20 Modules.
+- **Coroutines:** только одобренные библиотеки. Не реализуйте свои типы promise/awaitable.
+- **Concepts:** предпочитайте Concepts из C++20 (`requires`) вместо `std::enable_if`. Используйте `requires(Concept<T>)`, не `template<Concept T>`.
+- **R-value ссылки:** только для конструкторов/операторов перемещения, идеального forwarding или потребления `*this`.
+- **Smart-указатели:** `std::unique_ptr` (эксклюзивное владение), `std::shared_ptr` (общее). Не используйте `std::auto_ptr`.
+- **auto:** используйте, когда тип очевиден (`make_unique`, итераторы). Избегайте в публичных API.
+- **CTAD:** только если явно поддерживается (есть deduction guides).
+- **Structured bindings:** используйте для пар/кортежей. Документируйте имена связанных полей.
+- **nullptr:** используйте `nullptr`, никогда не `NULL` или `0`.
+- **constexpr:** используйте `constexpr`/`consteval` для констант/функций, когда это возможно. Для статической инициализации — `constinit`.
+- **noexcept:** указывайте, когда это полезно/корректно. Если исключения отключены, предпочитайте безусловный `noexcept`.
+- **Лямбды:** при выходе за пределы области предпочитайте явные захваты (`[&x]`). Избегайте `std::bind`.
+- **Инициализация:** предпочитайте brace-инициализацию. **Designated initializers:** разрешены (только упорядоченная форма C++20).
+- **Приведения типов:** используйте C++-касты (`static_cast`). Для type punning — `std::bit_cast`.
+- **Циклы:** предпочитайте range-based `for`.
 
-## 8. Best Practices
-- **Const:** Mark methods/variables `const` whenever possible. `const` methods must be thread-safe.
-- **Exceptions:** **Forbidden**.
-- **RTTI:** Avoid `dynamic_cast`/`typeid`. Allowed in unit tests. Do not hand-implement workarounds.
-- **Macros:** Avoid. Use `constexpr`/`inline`. If needed, define close to use and `#undef` immediately. Do not define in headers.
-- **0 and nullptr:** Use `nullptr` for pointers, `\0` for chars, not `0`.
-- **Streams:** Use streams primarily for logging. Prefer printf-style formatting or absl::StrCat.
-- **Types:** Avoid `unsigned` for non-negativity. No `long double`.
-- **Pre-increment:** Prefer `++i` over `i++`.
-- **Sizeof:** Prefer `sizeof(varname)` over `sizeof(type)`.
-- **Friends:** Allowed, usually defined in the same file.
-- **Boost:** Use only approved libraries (e.g., Call Traits, Compressed Pair, BGL, Property Map, Iterator, etc.).
-- **Aliases:** Use `using` instead of `typedef`. Public aliases must be documented.
-- **Ownership:** Single fixed owner. Transfer via smart pointers.
-- **Aliases:** Document intent. Don't use in public API for convenience. `using` > `typedef`.
-- **Switch:** Always include `default`. Use `[[fallthrough]]` for explicit fallthrough.
-- **Comments:** Document File, Class, Function (params/return). Use `//` or `/* */`. Implementation comments for tricky code. `TODO(user):` format.
+## 8. Хорошие практики
+- **const:** помечайте методы/переменные `const`, когда возможно. `const`-методы должны быть thread-safe.
+- **Исключения:** **запрещены**.
+- **RTTI:** избегайте `dynamic_cast`/`typeid`. Допустимо в модульных тестах. Не реализуйте обходные пути вручную.
+- **Макросы:** избегайте. Используйте `constexpr`/`inline`. Если необходимы — определяйте близко к месту использования и сразу `#undef`. Не определяйте в заголовках.
+- **0 и nullptr:** для указателей — `nullptr`, для символов — `\0`, не `0`.
+- **Потоки (streams):** используйте в основном для логирования. Предпочитайте printf-стиль или `absl::StrCat`.
+- **Типы:** не используйте `unsigned` для обозначения «неотрицательности». Никаких `long double`.
+- **Инкремент:** предпочитайте `++i` вместо `i++`.
+- **sizeof:** предпочитайте `sizeof(varname)` вместо `sizeof(type)`.
+- **Friends:** разрешены, обычно объявляются в том же файле.
+- **Boost:** только одобренные библиотеки (Call Traits, Compressed Pair, BGL, Property Map, Iterator и др.).
+- **Псевдонимы:** используйте `using` вместо `typedef`. Публичные псевдонимы должны быть документированы.
+- **Владение:** один фиксированный владелец. Передача — через smart-указатели.
+- **Псевдонимы:** документируйте намерение. Не используйте в публичном API ради удобства. `using` > `typedef`.
+- **Switch:** всегда указывайте `default`. Используйте `[[fallthrough]]` для явного «провала».
+- **Комментарии:** документируйте файл, класс, функцию (параметры/возврат). Используйте `//` или `/* */`. Для нетривиального кода — комментарии в реализации. Формат `TODO(user):`.
 
-**BE CONSISTENT.** Follow existing code style.
+**БУДЬТЕ ПОСЛЕДОВАТЕЛЬНЫ.** Следуйте существующему стилю кода.
 
-*Source: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)*
+*Источник: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)*

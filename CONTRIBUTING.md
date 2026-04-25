@@ -1,33 +1,31 @@
-# How to contribute
+# Как принять участие
 
-We'd love to accept your patches and contributions to this project.
+Мы будем рады принять ваши патчи и вклад в этот проект.
 
-## Before you begin
+## Прежде чем начать
 
-### Sign our Contributor License Agreement
+### Подпишите наше Соглашение о лицензировании участников
 
-Contributions to this project must be accompanied by a
-[Contributor License Agreement](https://cla.developers.google.com/about) (CLA).
-You (or your employer) retain the copyright to your contribution; this simply
-gives us permission to use and redistribute your contributions as part of the
-project.
+Вклад в этот проект должен сопровождаться
+[Соглашением о лицензировании участников (Contributor License Agreement, CLA)](https://cla.developers.google.com/about).
+Вы (или ваш работодатель) сохраняете авторские права на свой вклад; это лишь
+даёт нам разрешение использовать и распространять ваш вклад как часть проекта.
 
-If you or your current employer have already signed the Google CLA (even if it
-was for a different project), you probably don't need to do it again.
+Если вы или ваш текущий работодатель уже подписывали Google CLA (даже для
+другого проекта), скорее всего, делать это снова не нужно.
 
-Visit <https://cla.developers.google.com/> to see your current agreements or to
-sign a new one.
+Перейдите на <https://cla.developers.google.com/>, чтобы посмотреть текущие
+соглашения или подписать новое.
 
-### Review our community guidelines
+### Ознакомьтесь с нашими правилами сообщества
 
-This project follows
-[Google's Open Source Community Guidelines](https://opensource.google/conduct/).
+Этот проект следует
+[Правилам открытого сообщества Google](https://opensource.google/conduct/).
 
-## Contribution process
+## Процесс участия
 
-### Code reviews
+### Ревью кода
 
-All submissions, including submissions by project members, require review. We
-use GitHub pull requests for this purpose. Consult
-[GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
-information on using pull requests.
+Все материалы, в том числе от участников проекта, проходят ревью. Для этого
+мы используем pull-запросы GitHub. Подробнее о работе с pull-запросами см.
+[справку GitHub](https://help.github.com/articles/about-pull-requests/).

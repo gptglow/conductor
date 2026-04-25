@@ -1,48 +1,48 @@
-# Conductor Extension for Gemini CLI
+# Расширение Conductor для Gemini CLI
 
-**Measure twice, code once.**
+**Семь раз отмерь — один раз отрежь.**
 
-Conductor is a Gemini CLI extension that enables **Context-Driven Development**. It turns the Gemini CLI into a proactive project manager that follows a strict protocol to specify, plan, and implement software features and bug fixes.
+Conductor — это расширение для Gemini CLI, реализующее **Context-Driven Development** (разработку, управляемую контекстом). Оно превращает Gemini CLI в проактивного менеджера проекта, который следует строгому протоколу для специфицирования, планирования и реализации функциональности и исправления ошибок.
 
-Instead of just writing code, Conductor ensures a consistent, high-quality lifecycle for every task: **Context -> Spec & Plan -> Implement**.
+Вместо того чтобы просто писать код, Conductor обеспечивает единообразный, качественный жизненный цикл для каждой задачи: **Контекст -> Спецификация и план -> Реализация**.
 
-The philosophy behind Conductor is simple: control your code. By treating context as a managed artifact alongside your code, you transform your repository into a single source of truth that drives every agent interaction with deep, persistent project awareness.
+Философия Conductor проста: контролируйте свой код. Рассматривая контекст как управляемый артефакт наряду с кодом, вы превращаете репозиторий в единый источник истины, который ведёт каждое взаимодействие с агентом, обеспечивая глубокое и устойчивое понимание проекта.
 
-## Features
+## Возможности
 
-- **Plan before you build**: Create specs and plans that guide the agent for new and existing codebases.
-- **Maintain context**: Ensure AI follows style guides, tech stack choices, and product goals.
-- **Iterate safely**: Review plans before code is written, keeping you firmly in the loop.
-- **Work as a team**: Set project-level context for your product, tech stack, and workflow preferences that become a shared foundation for your team.
-- **Build on existing projects**: Intelligent initialization for both new (Greenfield) and existing (Brownfield) projects.
-- **Smart revert**: A git-aware revert command that understands logical units of work (tracks, phases, tasks) rather than just commit hashes.
+- **Сначала план, потом код**: создавайте спецификации и планы, направляющие агента как в новых, так и в существующих кодовых базах.
+- **Поддержка контекста**: следите за тем, чтобы ИИ соблюдал руководства по стилю, выбранный технологический стек и продуктовые цели.
+- **Безопасные итерации**: проверяйте план до того, как будет написан код, оставаясь в курсе процесса.
+- **Командная работа**: задавайте контекст уровня проекта (продукт, технологический стек, предпочтения по рабочему процессу), который становится общей основой для всей команды.
+- **Работа с существующими проектами**: интеллектуальная инициализация как для новых (Greenfield), так и для существующих (Brownfield) проектов.
+- **Умный откат**: команда отката, учитывающая git, понимающая логические единицы работы (треки, фазы, задачи), а не только хеши коммитов.
 
-## Installation
+## Установка
 
-Install the Conductor extension by running the following command from your terminal:
+Установите расширение Conductor, выполнив в терминале следующую команду:
 
 ```bash
 gemini extensions install https://github.com/gemini-cli-extensions/conductor --auto-update
 ```
 
-The `--auto-update` is optional: if specified, it will update to new versions as they are released.
+Флаг `--auto-update` необязателен: если он указан, расширение будет обновляться до новых версий по мере их выхода.
 
-## Usage
+## Использование
 
-Conductor is designed to manage the entire lifecycle of your development tasks.
+Conductor предназначен для управления полным жизненным циклом ваших задач разработки.
 
-**Note on Token Consumption:** Conductor's context-driven approach involves reading and analyzing your project's context, specifications, and plans. This can lead to increased token consumption, especially in larger projects or during extensive planning and implementation phases. You can check the token consumption in the current session by running `/stats model`.
+**Замечание о потреблении токенов:** Контекстно-ориентированный подход Conductor предполагает чтение и анализ контекста проекта, спецификаций и планов. Это может приводить к повышенному расходу токенов, особенно в крупных проектах или на стадиях интенсивного планирования и реализации. Узнать расход токенов в текущей сессии можно командой `/stats model`.
 
-### 1. Set Up the Project (Run Once)
+### 1. Настройка проекта (выполняется один раз)
 
-When you run `/conductor:setup`, Conductor helps you define the core components of your project context. This context is then used for building new components or features by you or anyone on your team.
+Запустив `/conductor:setup`, вы получите помощь Conductor в определении ключевых составляющих контекста проекта. Этот контекст затем используется при создании новых компонентов и функциональности — как вами, так и любым членом вашей команды.
 
-- **Product**: Define project context (e.g. users, product goals, high-level features).
-- **Product guidelines**: Define standards (e.g. prose style, brand messaging, visual identity).
-- **Tech stack**: Configure technical preferences (e.g. language, database, frameworks).
-- **Workflow**: Set team preferences (e.g. TDD, commit strategy). Uses [workflow.md](templates/workflow.md) as a customizable template.
+- **Продукт**: определите контекст проекта (например, пользователи, цели продукта, ключевая функциональность).
+- **Руководство по продукту**: определите стандарты (например, стиль текстов, фирменные сообщения, визуальная идентичность).
+- **Технологический стек**: настройте технические предпочтения (например, язык, БД, фреймворки).
+- **Рабочий процесс**: задайте предпочтения команды (например, TDD, стратегия коммитов). В качестве настраиваемого шаблона используется [workflow.md](templates/workflow.md).
 
-**Generated Artifacts:**
+**Создаваемые артефакты:**
 - `conductor/product.md`
 - `conductor/product-guidelines.md`
 - `conductor/tech-stack.md`
@@ -54,75 +54,75 @@ When you run `/conductor:setup`, Conductor helps you define the core components 
 /conductor:setup
 ```
 
-### 2. Start a New Track (Feature or Bug)
+### 2. Запуск нового трека (функциональность или баг)
 
-When you’re ready to take on a new feature or bug fix, run `/conductor:newTrack`. This initializes a **track** — a high-level unit of work. Conductor helps you generate two critical artifacts:
+Когда вы готовы взяться за новую функциональность или исправление ошибки, запустите `/conductor:newTrack`. Эта команда инициализирует **трек** — высокоуровневую единицу работы. Conductor поможет вам сформировать два ключевых артефакта:
 
-- **Specs**: The detailed requirements for the specific job. What are we building and why?
-- **Plan**: An actionable to-do list containing phases, tasks, and sub-tasks.
+- **Спецификации**: детальные требования к конкретной задаче. Что именно мы делаем и зачем?
+- **План**: пошаговый список действий, состоящий из фаз, задач и подзадач.
 
-**Generated Artifacts:**
+**Создаваемые артефакты:**
 - `conductor/tracks/<track_id>/spec.md`
 - `conductor/tracks/<track_id>/plan.md`
 - `conductor/tracks/<track_id>/metadata.json`
 
 ```bash
 /conductor:newTrack
-# OR with a description
-/conductor:newTrack "Add a dark mode toggle to the settings page"
+# ИЛИ с описанием
+/conductor:newTrack "Добавить переключатель тёмной темы на странице настроек"
 ```
 
-### 3. Implement the Track
+### 3. Реализация трека
 
-Once you approve the plan, run `/conductor:implement`. Your coding agent then works through the `plan.md` file, checking off tasks as it completes them.
+Как только вы утвердите план, запустите `/conductor:implement`. Ваш кодирующий агент будет работать по файлу `plan.md`, отмечая выполненные задачи по мере их завершения.
 
-**Updated Artifacts:**
-- `conductor/tracks.md` (Status updates)
-- `conductor/tracks/<track_id>/plan.md` (Status updates)
-- Project context files (Synchronized on completion)
+**Обновляемые артефакты:**
+- `conductor/tracks.md` (обновление статусов)
+- `conductor/tracks/<track_id>/plan.md` (обновление статусов)
+- Файлы контекста проекта (синхронизируются по завершении)
 
 ```bash
 /conductor:implement
 ```
 
-Conductor will:
-1.  Select the next pending task.
-2.  Follow the defined workflow (e.g., TDD: Write Test -> Fail -> Implement -> Pass).
-3.  Update the status in the plan as it progresses.
-4.  **Verify Progress**: Guide you through a manual verification step at the end of each phase to ensure everything works as expected.
+Conductor будет:
+1.  Выбирать очередную ожидающую задачу.
+2.  Следовать заданному рабочему процессу (например, TDD: написать тест -> убедиться, что он падает -> реализовать -> убедиться, что проходит).
+3.  Обновлять статус в плане по мере продвижения.
+4.  **Проверять прогресс**: проводить вас через шаг ручной проверки в конце каждой фазы, чтобы убедиться, что всё работает как ожидается.
 
-During implementation, you can also:
+В процессе реализации вы также можете:
 
-- **Check status**: Get a high-level overview of your project's progress.
+- **Проверять статус**: получить общий обзор прогресса проекта.
   ```bash
   /conductor:status
   ```
-- **Revert work**: Undo a feature or a specific task if needed.
+- **Откатывать работу**: отменить функциональность или конкретную задачу при необходимости.
   ```bash
   /conductor:revert
   ```
 
-- **Review work**: Review completed work against guidelines and the plan.
+- **Проверять работу**: сверить выполненную работу с руководствами и планом.
   ```bash
   /conductor:review
   ```
 
-## Commands Reference
+## Справочник команд
 
-| Command | Description | Artifacts |
+| Команда | Описание | Артефакты |
 | :--- | :--- | :--- |
-| `/conductor:setup` | Scaffolds the project and sets up the Conductor environment. Run this once per project. | `conductor/product.md`<br>`conductor/product-guidelines.md`<br>`conductor/tech-stack.md`<br>`conductor/workflow.md`<br>`conductor/tracks.md` |
-| `/conductor:newTrack` | Starts a new feature or bug track. Generates `spec.md` and `plan.md`. | `conductor/tracks/<id>/spec.md`<br>`conductor/tracks/<id>/plan.md`<br>`conductor/tracks.md` |
-| `/conductor:implement` | Executes the tasks defined in the current track's plan. | `conductor/tracks.md`<br>`conductor/tracks/<id>/plan.md` |
-| `/conductor:status` | Displays the current progress of the tracks file and active tracks. | Reads `conductor/tracks.md` |
-| `/conductor:revert` | Reverts a track, phase, or task by analyzing git history. | Reverts git history |
-| `/conductor:review` | Reviews completed work against guidelines and the plan. | Reads `plan.md`, `product-guidelines.md` |
+| `/conductor:setup` | Разворачивает структуру проекта и настраивает окружение Conductor. Выполняется один раз для проекта. | `conductor/product.md`<br>`conductor/product-guidelines.md`<br>`conductor/tech-stack.md`<br>`conductor/workflow.md`<br>`conductor/tracks.md` |
+| `/conductor:newTrack` | Начинает новый трек по функциональности или ошибке. Генерирует `spec.md` и `plan.md`. | `conductor/tracks/<id>/spec.md`<br>`conductor/tracks/<id>/plan.md`<br>`conductor/tracks.md` |
+| `/conductor:implement` | Выполняет задачи, определённые в плане текущего трека. | `conductor/tracks.md`<br>`conductor/tracks/<id>/plan.md` |
+| `/conductor:status` | Отображает текущий прогресс по файлу треков и активным трекам. | Читает `conductor/tracks.md` |
+| `/conductor:revert` | Откатывает трек, фазу или задачу путём анализа истории git. | Откатывает историю git |
+| `/conductor:review` | Сверяет выполненную работу с руководствами и планом. | Читает `plan.md`, `product-guidelines.md` |
 
-## Resources
+## Ресурсы
 
-- [Gemini CLI extensions](https://geminicli.com/docs/extensions/): Documentation about using extensions in Gemini CLI
-- [GitHub issues](https://github.com/gemini-cli-extensions/conductor/issues): Report bugs or request features
+- [Расширения Gemini CLI](https://geminicli.com/docs/extensions/): документация по использованию расширений в Gemini CLI
+- [GitHub Issues](https://github.com/gemini-cli-extensions/conductor/issues): сообщить об ошибке или запросить функциональность
 
-## Legal
+## Юридическая информация
 
-- License: [Apache License 2.0](LICENSE)
+- Лицензия: [Apache License 2.0](LICENSE)
